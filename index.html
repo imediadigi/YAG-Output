@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sebaran SPPG Program Makan Bergizi Gratis (MBG)</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .sort-icon::after {
+            content: '↕';
+            font-size: 0.75rem;
+            margin-left: 0.35rem;
+            opacity: 0.4;
+        }
+        th.sort-asc .sort-icon::after {
+            content: '↑';
+            opacity: 1;
+            color: #059669;
+        }
+        th.sort-desc .sort-icon::after {
+            content: '↓';
+            opacity: 1;
+            color: #059669;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                            Dashboard Sebaran SPPG Program Makan Bergizi Gratis (MBG)
+                        </h1>
+                        <p class="text-sm text-slate-500 mt-0.5">
+                            Rekapitulasi Sebaran 38 Provinsi di Indonesia — Satuan Pelayanan Pemenuhan Gizi
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Data Agregasi: Juni 2026 | Update Portal BGN: 20 Des 2026
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+
+        <!-- KPI Summary Cards -->
+        <section aria-label="Ringkasan Utama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- KPI 1 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total SPPG Terdata</span>
+                    <span class="p-2 rounded-xl bg-teal-50 text-teal-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">30.224</span>
+                    <span class="text-sm font-medium text-slate-500">unit</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-500">
+                    Agregasi 38 provinsi (non-resmi, Juni 2026). <span class="text-slate-600 font-medium">Rincian tabel: 29.842 unit.</span>
+                </p>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Operasional (Portal BGN)</span>
+                    <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-emerald-700">27.485</span>
+                    <span class="text-sm font-medium text-slate-500">unit</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-500">
+                    Status aktif operasional resmi per <span class="text-slate-700 font-medium">20 Desember 2026</span>.
+                </p>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Konsentrasi Terbesar</span>
+                    <span class="p-2 rounded-xl bg-blue-50 text-blue-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">18.373</span>
+                    <span class="text-sm font-semibold text-blue-600">~60,8%</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-500">
+                    <span class="text-slate-700 font-semibold">Pulau Jawa</span> (6 provinsi). Tertinggi: Jawa Barat (6.829 unit).
+                </p>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Wilayah Terendah</span>
+                    <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">492</span>
+                    <span class="text-sm font-semibold text-amber-600">~1,6%</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-500">
+                    <span class="text-slate-700 font-semibold">Maluku & Papua</span>. Terendah: Papua Pegunungan (16 unit).
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Region Filter Bar -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-700 mb-2 lg:mb-0">Filter Wilayah / Pulau Besar</h2>
+                    <div id="regionPills" class="flex flex-wrap gap-2 mt-2">
+                        <!-- Pills injected by JS -->
+                    </div>
+                </div>
+                <div class="w-full lg:w-72 flex-shrink-0">
+                    <label for="searchProvince" class="sr-only">Cari provinsi</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="searchProvince"
+                            placeholder="Cari nama provinsi..."
+                            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Bar Chart: Wilayah -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+                <div class="mb-4">
+                    <h2 class="text-base font-bold text-slate-900">Jumlah SPPG per Wilayah / Pulau Besar</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Perbandingan total unit terdaftar berdasarkan pengelompokan geografis</p>
+                </div>
+                <div class="relative flex-1 min-h-[280px] w-full">
+                    <canvas id="regionBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Doughnut Chart: Persentase -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+                <div class="mb-4">
+                    <h2 class="text-base font-bold text-slate-900">Persentase Sebaran Wilayah</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Proporsi terhadap total 29.842 unit terinci di 38 provinsi</p>
+                </div>
+                <div class="relative flex-1 min-h-[280px] w-full flex items-center justify-center">
+                    <canvas id="regionDoughnutChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Horizontal Bar Chart: Top 10 / Filtered Provinces -->
+            <div class="lg:col-span-12 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <div>
+                        <h2 id="topChartTitle" class="text-base font-bold text-slate-900">Top 10 Provinsi dengan Jumlah SPPG Terbanyak</h2>
+                        <p id="topChartSubtitle" class="text-xs text-slate-500 mt-0.5">Menyesuaikan otomatis saat Anda memilih filter wilayah di atas</p>
+                    </div>
+                    <span id="filteredBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">
+                        Menampilkan: Semua Wilayah
+                    </span>
+                </div>
+                <div class="relative h-[320px] sm:h-[360px] w-full">
+                    <canvas id="topProvincesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Table Section -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Rincian Data SPPG per Provinsi (38 Provinsi)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Klik judul kolom untuk mengurutkan data secara menaik atau menurun</p>
+                </div>
+                <div id="tableSummary" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                    38 provinsi • 29.842 unit
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                            <th class="px-5 py-3.5 w-14 text-center">No</th>
+                            <th class="px-5 py-3.5 cursor-pointer hover:bg-slate-100 transition-colors select-none" data-sort="provinsi">
+                                <span class="sort-icon">Provinsi</span>
+                            </th>
+                            <th class="px-5 py-3.5 cursor-pointer hover:bg-slate-100 transition-colors select-none" data-sort="wilayah">
+                                <span class="sort-icon">Wilayah</span>
+                            </th>
+                            <th class="px-5 py-3.5 text-right cursor-pointer hover:bg-slate-100 transition-colors select-none" data-sort="jumlah">
+                                <span class="sort-icon">Jumlah SPPG</span>
+                            </th>
+                            <th class="px-5 py-3.5 text-right cursor-pointer hover:bg-slate-100 transition-colors select-none" data-sort="persen">
+                                <span class="sort-icon">Persentase</span>
+                            </th>
+                            <th class="px-5 py-3.5 w-40 hidden sm:table-cell">Proporsi Visual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="provinceTableBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Status Wilayah & Tantangan 3T -->
+        <section class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-7 text-white shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-start gap-5">
+                <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-lg font-bold text-white">Status Wilayah & Tantangan Daerah 3T</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Secara administratif, <strong class="text-emerald-300">seluruh 38 provinsi di Indonesia telah memiliki dapur SPPG</strong> yang beroperasi. Namun, pemerataan layanan di tingkat distrik/kecamatan dan pulau terluar masih menghadapi sejumlah kendala struktural:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <h3 class="text-sm font-semibold text-emerald-300 mb-1">Akses & Infrastruktur 3T</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Wilayah pedalaman seperti Papua Pegunungan (16 unit), Papua Tengah, dan kepulauan terluar mengalami keterbatasan jalan, listrik, air bersih, dan rantai dingin (<em>cold chain</em>).
+                            </p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <h3 class="text-sm font-semibold text-amber-300 mb-1">Evaluasi & Suspend Standar</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Sebagian dapur sempat dibekukan sementara (<em>suspend</em>) oleh BGN akibat ketidaksesuaian standar higienitas (SLHS) maupun Instalasi Pengolahan Air Limbah (IPAL).
+                            </p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <h3 class="text-sm font-semibold text-sky-300 mb-1">Skema Dapur Khusus</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Di daerah berpenduduk terpencar, pemerintah mengembangkan SPPG skala kecil/khusus 3T untuk memperpendek jarak distribusi ke sekolah dan kelompok sasaran.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sumber Referensi & Catatan Metodologi -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Sumber Referensi -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                    Sumber Referensi Data
+                </h2>
+                <ul class="space-y-3">
+                    <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <a href="https://www.bgn.go.id/operasional-sppg" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1">
+                                Portal Operasional SPPG — Badan Gizi Nasional (BGN)
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                            </a>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 w-fit">Resmi</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Rujukan utama status operasional nasional: mencatat <strong>27.485 SPPG operasional</strong> per 20 Desember 2026.</p>
+                    </li>
+
+                    <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <a href="https://www.bgn.go.id/news/siaran-pers/sejak-6-januari-2025-29-mei-2026-8182-sppg-pernah-di-suspend-2213-sppg-kini-masih-dalam-posisi-suspend" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1">
+                                Siaran Pers BGN (Evaluasi & Suspend SPPG)
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                            </a>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 w-fit">Resmi</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Laporan akumulasi 6 Jan 2025–29 Mei 2026: <strong>8.182 SPPG pernah di-suspend</strong> dan <strong>2.213 masih posisi suspend</strong>.</p>
+                    </li>
+
+                    <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-300 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <a href="http://sppg-mbg.web.id/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1">
+                                Dashboard Data SPPG MBG (Non-Pemerintah)
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                            </a>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700 w-fit">Independen</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Agregasi sebaran <strong>30.224 SPPG di 38 provinsi</strong> (pembaruan 3 Juni 2026); digunakan sebagai sumber rincian per wilayah.</p>
+                    </li>
+
+                    <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-300 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <a href="https://www.sobatmbg.com/sppg" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1">
+                                Sobat MBG (Direktori Dapur Nusantara)
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                            </a>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700 w-fit">Independen</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">Direktori independen pemetaan dan pembaruan mandiri mitra, mencatat <strong>27.428 unit</strong> pada cuplikan direktori.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Catatan Metodologi -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Catatan Metodologi
+                    </h2>
+                    <ul class="space-y-3 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+                        <li>
+                            <strong>Angka Resmi vs. Agregasi Independen:</strong> Total nasional resmi merujuk pada portal operasional BGN (<strong>27.485 unit</strong> aktif per 20 Des 2026). Rincian per provinsi/pulau berasal dari agregasi pemantauan non-resmi (Juni 2026).
+                        </li>
+                        <li>
+                            <strong>Selisih Pembulatan / Unit Belum Terklasifikasi:</strong> Total agregasi yang dikutip adalah <strong>30.224 unit</strong>, sementara penjumlahan eksak 38 provinsi yang ditampilkan pada tabel ini adalah <strong>29.842 unit</strong> (terdapat selisih 382 unit akibat pembaruan bertahap/unit belum terklasifikasi wilayah).
+                        </li>
+                        <li>
+                            <strong>Dinamika Status Operasional:</strong> Jumlah unit di lapangan berubah cepat karena pembukaan dapur baru (khususnya skema 3T) dan pembekuan sementara (<em>suspend</em>) untuk penyesuaian SLHS dan IPAL.
+                        </li>
+                        <li>
+                            <strong>Penggunaan Formal:</strong> Untuk keperluan audit, anggaran, atau laporan resmi pemerintah, selalu verifikasi langsung melalui rekapitulasi resmi BGN atau layanan PPID BGN.
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+                    <span>Disusun untuk visualisasi publik</span>
+                    <span>Diperbarui: Des 2026</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-500">
+            Dashboard Sebaran SPPG Program Makan Bergizi Gratis (MBG) • Data ilustratif berdasarkan agregasi publik & portal resmi BGN.
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // Exact provincial dataset (sum = 29,842 units)
+        const provinceData = [
+            // Jawa (18,373)
+            { provinsi: 'Jawa Barat', wilayah: 'Jawa', jumlah: 6829 },
+            { provinsi: 'Jawa Tengah', wilayah: 'Jawa', jumlah: 4635 },
+            { provinsi: 'Jawa Timur', wilayah: 'Jawa', jumlah: 4351 },
+            { provinsi: 'Banten', wilayah: 'Jawa', jumlah: 1417 },
+            { provinsi: 'DKI Jakarta', wilayah: 'Jawa', jumlah: 665 },
+            { provinsi: 'DI Yogyakarta', wilayah: 'Jawa', jumlah: 476 },
+            // Sumatera (6,340)
+            { provinsi: 'Sumatera Utara', wilayah: 'Sumatera', jumlah: 1503 },
+            { provinsi: 'Lampung', wilayah: 'Sumatera', jumlah: 1226 },
+            { provinsi: 'Sumatera Selatan', wilayah: 'Sumatera', jumlah: 881 },
+            { provinsi: 'Riau', wilayah: 'Sumatera', jumlah: 788 },
+            { provinsi: 'Aceh', wilayah: 'Sumatera', jumlah: 746 },
+            { provinsi: 'Sumatera Barat', wilayah: 'Sumatera', jumlah: 449 },
+            { provinsi: 'Kepulauan Riau', wilayah: 'Sumatera', jumlah: 250 },
+            { provinsi: 'Jambi', wilayah: 'Sumatera', jumlah: 219 },
+            { provinsi: 'Bengkulu', wilayah: 'Sumatera', jumlah: 166 },
+            { provinsi: 'Kepulauan Bangka Belitung', wilayah: 'Sumatera', jumlah: 112 },
+            // Sulawesi (1,916)
+            { provinsi: 'Sulawesi Selatan', wilayah: 'Sulawesi', jumlah: 905 },
+            { provinsi: 'Sulawesi Tenggara', wilayah: 'Sulawesi', jumlah: 292 },
+            { provinsi: 'Sulawesi Tengah', wilayah: 'Sulawesi', jumlah: 237 },
+            { provinsi: 'Sulawesi Utara', wilayah: 'Sulawesi', jumlah: 193 },
+            { provinsi: 'Sulawesi Barat', wilayah: 'Sulawesi', jumlah: 192 },
+            { provinsi: 'Gorontalo', wilayah: 'Sulawesi', jumlah: 97 },
+            // Bali & Nusa Tenggara (1,456)
+            { provinsi: 'Nusa Tenggara Barat', wilayah: 'Bali & Nusa Tenggara', jumlah: 876 },
+            { provinsi: 'Nusa Tenggara Timur', wilayah: 'Bali & Nusa Tenggara', jumlah: 292 },
+            { provinsi: 'Bali', wilayah: 'Bali & Nusa Tenggara', jumlah: 288 },
+            // Kalimantan (1,265)
+            { provinsi: 'Kalimantan Barat', wilayah: 'Kalimantan', jumlah: 540 },
+            { provinsi: 'Kalimantan Selatan', wilayah: 'Kalimantan', jumlah: 306 },
+            { provinsi: 'Kalimantan Timur', wilayah: 'Kalimantan', jumlah: 243 },
+            { provinsi: 'Kalimantan Tengah', wilayah: 'Kalimantan', jumlah: 111 },
+            { provinsi: 'Kalimantan Utara', wilayah: 'Kalimantan', jumlah: 65 },
+            // Maluku & Papua (492)
+            { provinsi: 'Maluku', wilayah: 'Maluku & Papua', jumlah: 124 },
+            { provinsi: 'Maluku Utara', wilayah: 'Maluku & Papua', jumlah: 117 },
+            { provinsi: 'Papua', wilayah: 'Maluku & Papua', jumlah: 88 },
+            { provinsi: 'Papua Barat', wilayah: 'Maluku & Papua', jumlah: 53 },
+            { provinsi: 'Papua Barat Daya', wilayah: 'Maluku & Papua', jumlah: 39 },
+            { provinsi: 'Papua Tengah', wilayah: 'Maluku & Papua', jumlah: 34 },
+            { provinsi: 'Papua Selatan', wilayah: 'Maluku & Papua', jumlah: 21 },
+            { provinsi: 'Papua Pegunungan', wilayah: 'Maluku & Papua', jumlah: 16 }
+        ];
+
+        const regionOrder = [
+            'Semua Wilayah',
+            'Jawa',
+            'Sumatera',
+            'Sulawesi',
+            'Bali & Nusa Tenggara',
+            'Kalimantan',
+            'Maluku & Papua'
+        ];
+
+        const regionColors = {
+            'Jawa': '#059669',
+            'Sumatera': '#0d9488',
+            'Sulawesi': '#2563eb',
+            'Bali & Nusa Tenggara': '#6366f1',
+            'Kalimantan': '#f59e0b',
+            'Maluku & Papua': '#ef4444'
+        };
+
+        const totalExact = provinceData.reduce((sum, d) => sum + d.jumlah, 0);
+
+        // Compute percentage relative to listed exact total
+        provinceData.forEach(d => {
+            d.persen = (d.jumlah / totalExact) * 100;
+        });
+
+        // Compute region aggregates
+        const regionLabels = regionOrder.slice(1);
+        const regionTotals = regionLabels.map(reg =>
+            provinceData.filter(d => d.wilayah === reg).reduce((s, d) => s + d.jumlah, 0)
+        );
+
+        // State
+        let activeRegion = 'Semua Wilayah';
+        let searchQuery = '';
+        let sortState = { key: 'jumlah', dir: 'desc' };
+        let topProvincesChartInstance = null;
+
+        // Formatter Indonesia
+        const fmtNum = (n) => new Intl.NumberFormat('id-ID').format(n);
+        const fmtPct = (n) => n.toFixed(1).replace('.', ',') + '%';
+
+        // Initialize UI
+        function init() {
+            renderRegionPills();
+            initStaticCharts();
+            updateDynamicViews();
+            bindEvents();
+        }
+
+        function renderRegionPills() {
+            const container = document.getElementById('regionPills');
+            container.innerHTML = regionOrder.map(region => {
+                const isActive = region === activeRegion;
+                const activeClasses = isActive
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+                return `
+                    <button
+                        type="button"
+                        data-region="${region}"
+                        class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${activeClasses}"
+                    >
+                        ${region}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function initStaticCharts() {
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#475569';
+
+            // 1. Region Bar Chart
+            const barCtx = document.getElementById('regionBarChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: regionLabels,
+                    datasets: [{
+                        label: 'Jumlah SPPG',
+                        data: regionTotals,
+                        backgroundColor: regionLabels.map(l => regionColors[l]),
+                        borderRadius: 8,
+                        borderSkipped: false,
+                        barPercentage: 0.65
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (ctx) => ` ${fmtNum(ctx.raw)} unit (${fmtPct((ctx.raw / totalExact) * 100)})`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f1f5f9' },
+                            ticks: {
+                                callback: (v) => fmtNum(v)
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                maxRotation: 25,
+                                minRotation: 0,
+                                font: { size: 11, weight: '500' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Region Doughnut Chart
+            const doughnutCtx = document.getElementById('regionDoughnutChart').getContext('2d');
+            new Chart(doughnutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: regionLabels,
+                    datasets: [{
+                        data: regionTotals,
+                        backgroundColor: regionLabels.map(l => regionColors[l]),
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '58%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                boxHeight: 12,
+                                padding: 12,
+                                font: { size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.label}: ${fmtNum(ctx.raw)} unit (${fmtPct((ctx.raw / totalExact) * 100)})`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function getFilteredData() {
+            return provinceData.filter(d => {
+                const matchRegion = activeRegion === 'Semua Wilayah' || d.wilayah === activeRegion;
+                const matchSearch = d.provinsi.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    d.wilayah.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchRegion && matchSearch;
+            });
+        }
+
+        function updateDynamicViews() {
+            const filtered = getFilteredData();
+            updateTopProvincesChart(filtered);
+            renderTable(filtered);
+        }
+
+        function updateTopProvincesChart(filtered) {
+            const sortedDesc = [...filtered].sort((a, b) => b.jumlah - a.jumlah);
+            const displayData = activeRegion === 'Semua Wilayah' && !searchQuery
+                ? sortedDesc.slice(0, 10)
+                : sortedDesc.slice(0, 12);
+
+            const titleEl = document.getElementById('topChartTitle');
+            const badgeEl = document.getElementById('filteredBadge');
+            badgeEl.textContent = `Menampilkan: ${activeRegion}`;
+
+            if (activeRegion === 'Semua Wilayah' && !searchQuery) {
+                titleEl.textContent = 'Top 10 Provinsi dengan Jumlah SPPG Terbanyak';
+            } else {
+                titleEl.textContent = `Sebaran Provinsi (${activeRegion}${searchQuery ? ` • Pencarian: "${searchQuery}"` : ''})`;
+            }
+
+            const ctx = document.getElementById('topProvincesChart').getContext('2d');
+            if (topProvincesChartInstance) {
+                topProvincesChartInstance.destroy();
+            }
+
+            topProvincesChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: displayData.map(d => d.provinsi),
+                    datasets: [{
+                        label: 'Jumlah SPPG',
+                        data: displayData.map(d => d.jumlah),
+                        backgroundColor: displayData.map(d => regionColors[d.wilayah]),
+                        borderRadius: 6,
+                        barPercentage: 0.72
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (ctx) => {
+                                    const item = displayData[ctx.dataIndex];
+                                    return ` ${fmtNum(item.jumlah)} unit (${fmtPct(item.persen)}) • ${item.wilayah}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { callback: (v) => fmtNum(v) }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { font: { size: 12, weight: '500' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTable(filtered) {
+            const tbody = document.getElementById('provinceTableBody');
+            const summaryEl = document.getElementById('tableSummary');
+
+            // Sort copy
+            const sorted = [...filtered].sort((a, b) => {
+                let valA = a[sortState.key];
+                let valB = b[sortState.key];
+                if (typeof valA === 'string') {
+                    return sortState.dir === 'asc'
+                        ? valA.localeCompare(valB, 'id')
+                        : valB.localeCompare(valA, 'id');
+                }
+                return sortState.dir === 'asc' ? valA - valB : valB - valA;
+            });
+
+            // Update sort header indicators
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+                if (th.dataset.sort === sortState.key) {
+                    th.classList.add(sortState.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+                }
+            });
+
+            const totalFiltered = sorted.reduce((s, d) => s + d.jumlah, 0);
+            summaryEl.textContent = `${sorted.length} provinsi • ${fmtNum(totalFiltered)} unit`;
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+                            Tidak ada provinsi yang cocok dengan filter atau pencarian Anda.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const maxVal = Math.max(...sorted.map(d => d.jumlah), 1);
+
+            tbody.innerHTML = sorted.map((item, idx) => {
+                const color = regionColors[item.wilayah] || '#059669';
+                const barWidth = Math.max((item.jumlah / maxVal) * 100, 2);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="px-5 py-3 text-center text-xs text-slate-400 font-medium">${idx + 1}</td>
+                        <td class="px-5 py-3 font-semibold text-slate-900">${item.provinsi}</td>
+                        <td class="px-5 py-3">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+                                <span class="w-2 h-2 rounded-full" style="background-color: ${color}"></span>
+                                ${item.wilayah}
+                            </span>
+                        </td>
+                        <td class="px-5 py-3 text-right font-bold text-slate-900 tabular-nums">${fmtNum(item.jumlah)}</td>
+                        <td class="px-5 py-3 text-right text-slate-600 tabular-nums">${fmtPct(item.persen)}</td>
+                        <td class="px-5 py-3 hidden sm:table-cell">
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-300" style="width: ${barWidth}%; background-color: ${color}"></div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function bindEvents() {
+            // Region pill clicks
+            document.getElementById('regionPills').addEventListener('click', (e) => {
+                const btn = e.target.closest('.region-pill');
+                if (!btn) return;
+                activeRegion = btn.dataset.region;
+                renderRegionPills();
+                updateDynamicViews();
+            });
+
+            // Search input
+            document.getElementById('searchProvince').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                updateDynamicViews();
+            });
+
+            // Table sorting
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                th.addEventListener('click', () => {
+                    const key = th.dataset.sort;
+                    if (sortState.key === key) {
+                        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortState.key = key;
+                        sortState.dir = (key === 'provinsi' || key === 'wilayah') ? 'asc' : 'desc';
+                    }
+                    renderTable(getFilteredData());
+                });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
